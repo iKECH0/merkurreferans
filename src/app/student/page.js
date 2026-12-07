@@ -1,10 +1,10 @@
 import { auth } from '@/auth';
 import { prisma } from '@/lib/prisma';
 import Link from 'next/link';
-import { Video, Calendar, ArrowRight, CheckCircle, BookOpen, Clock, FileSpreadsheet, ExternalLink } from 'lucide-react';
+import { Video, Calendar, ArrowRight, CheckCircle, BookOpen, Clock } from 'lucide-react';
 
 export const metadata = {
-  title: "Öğrenci Paneli | MERKÜR YÖRÜNGE",
+  title: "Öğrenci Paneli | MERKÜR REFERANS",
 };
 
 export default async function StudentDashboard() {
@@ -13,8 +13,6 @@ export default async function StudentDashboard() {
   const user = await prisma.user.findUnique({
     where: { id: session.user.id },
   });
-
-  const excelUrl = "https://docs.google.com/spreadsheets/d/1IvC7Kme6lZugdHtaQJTsNZ-sYhhYBPEBW5HkEkVmqT0/edit?gid=2037362416#gid=2037362416";
 
   return (
     <div style={{ padding: '0.5rem 0 2rem' }}>
@@ -115,38 +113,6 @@ export default async function StudentDashboard() {
           }}>
             Ders Takvimini Gör <ArrowRight size={18} />
           </Link>
-        </div>
-
-        {/* Google Sheets Danışmanlık Tablosu Card */}
-        <div style={{ 
-          background: 'linear-gradient(180deg, rgba(16, 185, 129, 0.08) 0%, rgba(15, 23, 42, 0.8) 100%)', 
-          border: '1px solid rgba(16, 185, 129, 0.25)', 
-          borderRadius: '24px', 
-          padding: '2rem',
-          transition: 'all 0.3s ease',
-          boxShadow: '0 10px 30px -10px rgba(16, 185, 129, 0.15)'
-        }}>
-          <div style={{ width: '64px', height: '64px', borderRadius: '18px', background: 'rgba(16, 185, 129, 0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#10b981', marginBottom: '1.5rem', border: '1px solid rgba(16, 185, 129, 0.3)' }}>
-            <FileSpreadsheet size={32} />
-          </div>
-          <h3 style={{ fontSize: '1.3rem', color: '#fff', marginBottom: '0.5rem', fontWeight: '700' }}>Eğitim Danışmanlığı Tablosu</h3>
-          <p style={{ color: '#94a3b8', marginBottom: '2rem', lineHeight: '1.5' }}>Detaylı eğitim programınızı ve çalışma takviminizi Google Excel tablosu üzerinden takip edin.</p>
-          <a href={excelUrl} target="_blank" rel="noopener noreferrer" style={{ 
-            display: 'inline-flex', 
-            alignItems: 'center', 
-            justifyContent: 'center',
-            gap: '0.5rem', 
-            width: '100%', 
-            padding: '1rem', 
-            background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)', 
-            color: '#fff', 
-            textDecoration: 'none', 
-            borderRadius: '12px',
-            fontWeight: '600',
-            boxShadow: '0 8px 20px -8px rgba(16, 185, 129, 0.6)'
-          }}>
-            Excel Tablosunu Aç <ExternalLink size={18} />
-          </a>
         </div>
 
       </div>
