@@ -35,7 +35,7 @@ export default async function StudentDashboard() {
           Hoş Geldin, <span style={{ background: 'linear-gradient(to right, #a78bfa, #38bdf8)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>{user?.name || user?.username}</span> 👋
         </h2>
         <p style={{ color: '#94a3b8', fontSize: '1.1rem', maxWidth: '550px', lineHeight: '1.6', margin: 0, position: 'relative', zIndex: 1 }}>
-          Eğitim yolculuğunda yeni bir gün! Yaklaşan canlı derslerine katılabilir, detaylı danışmanlık tablonu inceleyebilirsin.
+          Eğitim yolculuğunda yeni bir gün! Yaklaşan canlı derslerini buradan takip edip ders saati geldiğinde katılabilirsin.
         </p>
       </div>
 
@@ -48,8 +48,8 @@ export default async function StudentDashboard() {
               <CheckCircle size={28} />
             </div>
             <div>
-              <h4 style={{ color: '#fff', margin: '0 0 0.3rem 0', fontSize: '1.15rem', fontWeight: '700' }}>Abonelik Aktif</h4>
-              <p style={{ color: '#94a3b8', margin: 0, fontSize: '0.9rem' }}>Tüm canlı derslere erişiminiz açık.</p>
+              <h4 style={{ color: '#fff', margin: '0 0 0.3rem 0', fontSize: '1.15rem', fontWeight: '700' }}>Erişim Aktif</h4>
+              <p style={{ color: '#94a3b8', margin: 0, fontSize: '0.9rem' }}>Kurumunuzun tanımladığı canlı derslere erişiminiz açık.</p>
             </div>
           </div>
         ) : (
