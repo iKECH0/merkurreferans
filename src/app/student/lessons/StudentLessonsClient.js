@@ -3,46 +3,17 @@
 import { Video, Clock, Calendar, CheckCircle, PlayCircle, User } from "lucide-react";
 
 export default function StudentLessonsClient({ lessons }) {
-  // --- MOCK DATA FOR SCREENSHOT PURPOSES ---
-  // The user requested mock data specific to this account so they can take beautiful screenshots
-  const mockLessons = [
-    {
-      id: "mock-1",
-      title: "YKS Matematik: Türev ve İntegral Uygulamaları",
-      teacher: { name: "Ahmet Yılmaz", avatar: "AY", color: "linear-gradient(135deg, #3b82f6, #06b6d4)" },
-      startTime: new Date(new Date().getTime() - 10 * 60000).toISOString(), // 10 mins ago (ACTIVE)
-      endTime: new Date(new Date().getTime() + 50 * 60000).toISOString(),
-      status: "SCHEDULED",
-      zoomLink: "https://zoom.us/j/123456",
-      category: "Matematik",
-      isLive: true
-    },
-    {
-      id: "mock-2",
-      title: "TYT Fizik: Newton'un Hareket Yasaları",
-      teacher: { name: "Ayşe Kaya", avatar: "AK", color: "linear-gradient(135deg, #8b5cf6, #d946ef)" },
-      startTime: new Date(new Date().getTime() + 120 * 60000).toISOString(), // In 2 hours
-      endTime: new Date(new Date().getTime() + 180 * 60000).toISOString(),
-      status: "SCHEDULED",
-      zoomLink: "https://zoom.us/j/123456",
-      category: "Fizik",
-      isLive: false
-    },
-    {
-      id: "mock-3",
-      title: "AYT Kimya: Organik Bileşikler",
-      teacher: { name: "Mehmet Demir", avatar: "MD", color: "linear-gradient(135deg, #10b981, #14b8a6)" },
-      startTime: new Date(new Date().getTime() - 86400000).toISOString(), // Yesterday
-      endTime: new Date(new Date().getTime() - 82800000).toISOString(),
-      status: "COMPLETED",
-      zoomLink: "",
-      category: "Kimya",
-      isLive: false
-    }
-  ];
-
-  // We override the real lessons with our beautiful mock data specifically for the Play Store screenshot
-  const displayLessons = mockLessons;
+  const now = Date.now();
+  const displayLessons = (lessons || []).map((lesson) => {
+    const teacherName = lesson.teacher?.name || lesson.teacher?.username || "Eğitmen";
+    const initials = teacherName.split(/\s+/).map((part) => part[0]).join('').slice(0, 2).toUpperCase();
+    const isLive = lesson.status === "SCHEDULED" && new Date(lesson.startTime).getTime() <= now && new Date(lesson.endTime).getTime() > now;
+    return {
+      ...lesson,
+      teacher: { name: teacherName, avatar: initials, color: 'linear-gradient(135deg, #3b82f6, #06b6d4)' },
+      isLive,
+    };
+  });
 
   const formatDate = (dateStr) => {
     const d = new Date(dateStr);
@@ -56,6 +27,11 @@ export default function StudentLessonsClient({ lessons }) {
 
   return (
     <div style={{ display: "grid", gap: "1.5rem", gridTemplateColumns: "repeat(auto-fill, minmax(320px, 1fr))", marginTop: '1rem' }}>
+      {displayLessons.length === 0 && (
+        <div style={{ color: '#94a3b8', padding: '2rem', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '16px' }}>
+          Henüz kurumunuz tarafından tanımlanmış bir canlı ders bulunmuyor.
+        </div>
+      )}
       {displayLessons.map((lesson) => {
         return (
           <div key={lesson.id} style={{
